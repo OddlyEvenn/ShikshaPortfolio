@@ -19,13 +19,22 @@ app.use(express.json());
 // Serve static files
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
-app.use('/api/auth', authRoutes);
-app.use('/api', studentRoutes);
-app.use('/api/submissions', submissionRoutes);
-
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', message: 'ShikshaPortfolio Backend is running' });
 });
+
+app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes); // Fallback for production URL mismatch
+app.use('/api', studentRoutes);
+app.use('/api/submissions', submissionRoutes);
+
+// For production: serve frontend build
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, '../../frontend/dist')));
+  app.get('*', (req, res) => {
+    res.sendFile(path.resolve(__dirname, '../../frontend', 'dist', 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
