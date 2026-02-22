@@ -24,9 +24,13 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
-app.use('/auth', authRoutes); // Fallback for production URL mismatch
+app.use('/auth', authRoutes); 
+
 app.use('/api', studentRoutes);
+app.use('/', studentRoutes); // Fallback for /students and /classes
+
 app.use('/api/submissions', submissionRoutes);
+app.use('/submissions', submissionRoutes); // Fallback for /submissions/upload etc.
 
 // For production: serve frontend build
 if (process.env.NODE_ENV === 'production') {

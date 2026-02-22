@@ -114,7 +114,7 @@ const Submissions = () => {
             {previewSubmission && (
                 <div className="card" style={{ marginBottom: '2.5rem', border: '2px solid var(--primary)', background: 'rgba(13, 148, 136, 0.02)' }}>
                     <h3 style={{ marginTop: 0, marginBottom: '1.5rem' }}>AI Preview & Refinement</h3>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+                    <div className="submissions-preview" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
                         <div>
                             <p style={{ fontWeight: '700', fontSize: '0.875rem', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>ORIGINAL EXTRACTION</p>
                             <div style={{ padding: '1.5rem', background: '#ffffff', border: '1px solid var(--border)', borderRadius: '0.75rem', height: '250px', overflowY: 'auto', fontSize: '0.95rem', lineHeight: '1.6' }}>

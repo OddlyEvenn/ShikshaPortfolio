@@ -29,15 +29,7 @@ const Register = () => {
     };
 
     return (
-        <div style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            minHeight: '100vh',
-            width: '100vw',
-            background: 'linear-gradient(135deg, var(--sidebar-bg) 0%, var(--primary) 100%)',
-            padding: '2rem'
-        }}>
+        <div className="auth-container">
             <div className="card" style={{ width: '100%', maxWidth: '450px', padding: '2.5rem' }}>
                 <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                     <div style={{

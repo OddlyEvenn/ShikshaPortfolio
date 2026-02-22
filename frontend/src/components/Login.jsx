@@ -23,15 +23,8 @@ const Login = ({ setUser }) => {
     };
 
     return (
-        <div style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: '100vh',
-            width: '100vw',
-            background: 'linear-gradient(135deg, var(--sidebar-bg) 0%, var(--primary) 100%)'
-        }}>
-            <div className="card" style={{ width: '400px', padding: '2.5rem' }}>
+        <div className="auth-container">
+            <div className="card" style={{ width: '100%', maxWidth: '400px', padding: '2.5rem' }}>
                 <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                     <div style={{
                         display: 'inline-flex',
