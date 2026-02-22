@@ -13,7 +13,7 @@ const Sidebar = ({ user, setUser }) => {
     };
 
     const navItems = [
-        { name: 'Dashboard', path: '/', icon: <LayoutDashboard size={20} />, roles: ['volunteer', 'mentor', 'admin'] },
+        { name: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={20} />, roles: ['volunteer', 'mentor', 'admin'] },
         { name: 'Students', path: '/students', icon: <Users size={20} />, roles: ['volunteer', 'mentor', 'admin'] },
         { name: 'Submissions', path: '/submissions', icon: <BookOpen size={20} />, roles: ['volunteer', 'mentor', 'admin'] },
         { name: 'Analytics', path: '/analytics', icon: <FileText size={20} />, roles: ['admin'] },
@@ -23,14 +23,16 @@ const Sidebar = ({ user, setUser }) => {
 
     return (
         <div className="sidebar">
-            <h2 style={{ fontSize: '1.25rem', marginBottom: '2rem' }}>ShikshaPortfolio</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '2.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <BookOpen size={28} />
+                Shiksha
+            </h2>
 
-            <div style={{ marginBottom: '2rem' }}>
-                <p style={{ fontSize: '0.875rem', opacity: 0.7 }}>Logged in as:</p>
-                <p style={{ fontWeight: '600' }}>{user.name}</p>
-                <p style={{ fontSize: '0.75rem', textTransform: 'uppercase', opacity: 0.8 }}>{user.role}</p>
+            <div style={{ marginBottom: '2.5rem', padding: '1rem', background: 'rgba(255,255,255,0.05)', borderRadius: '0.75rem' }}>
+                <p style={{ fontSize: '0.75rem', opacity: 0.6, marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Volunteer Portal</p>
+                <p style={{ fontWeight: '600', fontSize: '1rem' }}>{user.name}</p>
+                <p style={{ fontSize: '0.7rem', textTransform: 'uppercase', opacity: 0.8, color: 'var(--secondary)', fontWeight: '700' }}>{user.role}</p>
             </div>
-
             <nav style={{ flex: 1 }}>
                 {filteredItems.map(item => (
                     <NavLink

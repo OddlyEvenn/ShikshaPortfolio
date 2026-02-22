@@ -44,8 +44,8 @@ const Students = () => {
 
     return (
         <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <h1>Students</h1>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
+                <h1 style={{ fontSize: '2rem', fontWeight: '800' }}>Students</h1>
                 <button className="btn btn-primary" onClick={() => setShowAddForm(!showAddForm)}>
                     <UserPlus size={18} style={{ marginRight: '0.5rem' }} />
                     Add Student
@@ -53,22 +53,22 @@ const Students = () => {
             </div>
 
             {showAddForm && (
-                <div className="card" style={{ marginBottom: '2rem' }}>
-                    <h3>Add New Student</h3>
-                    <form onSubmit={handleAddStudent} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
-                        <div className="form-group" style={{ flex: 1 }}>
+                <div className="card" style={{ marginBottom: '2.5rem', border: '1px solid var(--primary)', backgroundColor: 'rgba(13, 148, 136, 0.02)' }}>
+                    <h3 style={{ marginTop: 0, marginBottom: '1.5rem' }}>Add New Student</h3>
+                    <form onSubmit={handleAddStudent} style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-end' }}>
+                        <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
                             <label>Student Name</label>
                             <input
                                 type="text"
+                                placeholder="Enter full name"
                                 value={newStudent.name}
                                 onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })}
                                 required
                             />
                         </div>
-                        <div className="form-group" style={{ flex: 1 }}>
+                        <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
                             <label>Class</label>
                             <select
-                                style={{ width: '100%', padding: '0.5rem', borderRadius: '0.375rem', border: '1px solid var(--border)' }}
                                 value={newStudent.class_id}
                                 onChange={(e) => setNewStudent({ ...newStudent, class_id: e.target.value })}
                                 required
@@ -79,26 +79,30 @@ const Students = () => {
                                 ))}
                             </select>
                         </div>
-                        <button type="submit" className="btn btn-primary">Save Student</button>
+                        <button type="submit" className="btn btn-primary" style={{ padding: '0.75rem 2rem' }}>Save Student</button>
                     </form>
                 </div>
             )}
 
-            <div className="card">
+            <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
-                        <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border)' }}>
-                            <th style={{ padding: '1rem' }}>Name</th>
-                            <th style={{ padding: '1rem' }}>Class</th>
-                            <th style={{ padding: '1rem' }}>Added On</th>
+                        <tr style={{ textAlign: 'left', background: '#f8fafc' }}>
+                            <th style={{ padding: '1.25rem' }}>Name</th>
+                            <th style={{ padding: '1.25rem' }}>Class</th>
+                            <th style={{ padding: '1.25rem' }}>Added On</th>
                         </tr>
                     </thead>
                     <tbody>
                         {students.map(student => (
-                            <tr key={student.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                                <td style={{ padding: '1rem' }}>{student.name}</td>
-                                <td style={{ padding: '1rem' }}>{student.class_name}</td>
-                                <td style={{ padding: '1rem' }}>{new Date(student.created_at).toLocaleDateString()}</td>
+                            <tr key={student.id} style={{ transition: 'background 0.2s' }}>
+                                <td style={{ padding: '1.25rem', fontWeight: '600' }}>{student.name}</td>
+                                <td style={{ padding: '1.25rem', color: 'var(--text-muted)' }}>
+                                    <span style={{ background: 'var(--accent)', color: 'var(--secondary)', padding: '0.25rem 0.5rem', borderRadius: '0.5rem', fontSize: '0.75rem', fontWeight: '700' }}>
+                                        {student.class_name}
+                                    </span>
+                                </td>
+                                <td style={{ padding: '1.25rem', color: 'var(--text-muted)' }}>{new Date(student.created_at).toLocaleDateString()}</td>
                             </tr>
                         ))}
                     </tbody>

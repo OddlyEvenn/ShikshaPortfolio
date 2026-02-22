@@ -10,8 +10,10 @@ const register = async (req, res) => {
       'INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING id, name, email, role',
       [name, email, passwordHash, role]
     );
+    console.log(`User registered: ${email}`);
     res.status(201).json(result.rows[0]);
   } catch (err) {
+    console.error('Registration Error:', err.message);
     res.status(500).json({ error: err.message });
   }
 };

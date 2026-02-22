@@ -5,9 +5,26 @@ const processStudentWriting = async (imageUrl) => {
   
   if (!apiKey || apiKey === 'your_grok_api_key') {
     console.warn('Grok API key is missing. Returning mock data.');
+    // Mock extracted text for handwritten samples
+    const mockOriginals = [
+        "The sun is shining today. I want to play in the park with my frends. We will have fun und run fast.",
+        "My favorit subject is math. I love numbers and solving big problems. I want to be an enginer when I grow up.",
+        "Today we lernt about plant life. Trees give us oxygen and fruit. We must protct our nature for futur."
+    ];
+    
+    // Mock improved text
+    const mockImprovements = [
+        "The sun is shining brightly today. I am excited to play in the park with my friends. We plan to have a wonderful time running fast and playing together.",
+        "Mathematics is my favorite subject. I have a passion for numbers and enjoy the challenge of solving complex problems. My dream is to become an engineer when I grow up.",
+        "Today, we learned about the fascinating cycle of plant life. Trees are essential as they provide us with oxygen and food. It is our responsibility to protect nature for future generations."
+    ];
+
+    const idx = Math.floor(Math.random() * mockOriginals.length);
+
     return {
-      originalText: "This is a mock of the original handwritten text extracted from the image.",
-      improvedText: "This is a mock of the AI-improved and polished version of the student's writing."
+      original_text: mockOriginals[idx],
+      ai_improved_text: mockImprovements[idx],
+      success: true
     };
   }
 

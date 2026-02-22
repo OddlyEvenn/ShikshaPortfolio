@@ -30,28 +30,27 @@ const DashboardOverview = ({ user }) => {
         <div>
             <h1 style={{ marginBottom: '2rem' }}>Welcome, {user.name}</h1>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
-                <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <div style={{ padding: '1rem', background: 'rgba(79, 70, 229, 0.1)', borderRadius: '1rem', color: 'var(--primary)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', marginBottom: '3rem' }}>
+                <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', borderLeft: '4px solid var(--primary)' }}>
+                    <div style={{ padding: '1rem', background: 'rgba(13, 148, 136, 0.1)', borderRadius: '1rem', color: 'var(--primary)' }}>
                         <Users size={32} />
                     </div>
                     <div>
-                        <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', fontWeight: '500' }}>Total Students</p>
-                        <h2 style={{ margin: 0 }}>{stats.students}</h2>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.025em' }}>Total Students</p>
+                        <h2 style={{ margin: 0, fontSize: '2rem', fontWeight: '800' }}>{stats.students}</h2>
                     </div>
                 </div>
 
-                <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <div style={{ padding: '1rem', background: 'rgba(16, 185, 129, 0.1)', borderRadius: '1rem', color: 'var(--success)' }}>
+                <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', borderLeft: '4px solid var(--secondary)' }}>
+                    <div style={{ padding: '1rem', background: 'rgba(245, 158, 11, 0.1)', borderRadius: '1rem', color: 'var(--secondary)' }}>
                         <CheckCircle size={32} />
                     </div>
                     <div>
-                        <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', fontWeight: '500' }}>Portfolios Generated</p>
-                        <h2 style={{ margin: 0 }}>{stats.portfolios}</h2>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.025em' }}>Portfolios Ready</p>
+                        <h2 style={{ margin: 0, fontSize: '2rem', fontWeight: '800' }}>{stats.portfolios}</h2>
                     </div>
                 </div>
             </div>
-
             <div className="card">
                 <h3>Recent Activity</h3>
                 <div style={{ marginTop: '1.5rem' }}>

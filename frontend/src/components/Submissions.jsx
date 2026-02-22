@@ -65,17 +65,16 @@ const Submissions = () => {
 
     return (
         <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <h1>Submissions</h1>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
+                <h1 style={{ fontSize: '2rem', fontWeight: '800' }}>Submissions</h1>
             </div>
 
-            <div className="card" style={{ marginBottom: '2rem' }}>
-                <h3>New Submission</h3>
-                <form onSubmit={handleFileUpload} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
-                    <div className="form-group" style={{ flex: 1 }}>
+            <div className="card" style={{ marginBottom: '2.5rem' }}>
+                <h3 style={{ marginTop: 0, marginBottom: '1.25rem' }}>New Submission</h3>
+                <form onSubmit={handleFileUpload} style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-end' }}>
+                    <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
                         <label>Select Student</label>
                         <select
-                            style={{ width: '100%', padding: '0.5rem', borderRadius: '0.375rem', border: '1px solid var(--border)' }}
                             value={uploadData.student_id}
                             onChange={(e) => setUploadData({ ...uploadData, student_id: e.target.value })}
                             required
@@ -86,73 +85,84 @@ const Submissions = () => {
                             ))}
                         </select>
                     </div>
-                    <div className="form-group" style={{ flex: 1 }}>
+                    <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
                         <label>Writing Image</label>
                         <input
                             type="file"
                             accept="image/*"
+                            style={{ padding: '0.5rem' }}
                             onChange={(e) => setUploadData({ ...uploadData, file: e.target.files[0] })}
                             required
                         />
                     </div>
                     <button type="submit" className="btn btn-primary" disabled={uploading}>
-                        {uploading ? 'Processing AI...' : 'Upload & Process'}
+                        {uploading ? (
+                            <>
+                                <RefreshCcw size={18} className="spin" style={{ marginRight: '0.5rem' }} />
+                                AI Processing...
+                            </>
+                        ) : (
+                            <>
+                                <Upload size={18} style={{ marginRight: '0.5rem' }} />
+                                Upload & Process
+                            </>
+                        )}
                     </button>
                 </form>
             </div>
 
             {previewSubmission && (
-                <div className="card" style={{ marginBottom: '2rem', border: '2px solid var(--primary)' }}>
-                    <h3>AI Preview & Edit</h3>
+                <div className="card" style={{ marginBottom: '2.5rem', border: '2px solid var(--primary)', background: 'rgba(13, 148, 136, 0.02)' }}>
+                    <h3 style={{ marginTop: 0, marginBottom: '1.5rem' }}>AI Preview & Refinement</h3>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
                         <div>
-                            <p><strong>Original Extraction:</strong></p>
-                            <div style={{ padding: '1rem', background: '#f1f5f9', borderRadius: '0.5rem', height: '200px', overflowY: 'auto' }}>
+                            <p style={{ fontWeight: '700', fontSize: '0.875rem', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>ORIGINAL EXTRACTION</p>
+                            <div style={{ padding: '1.5rem', background: '#ffffff', border: '1px solid var(--border)', borderRadius: '0.75rem', height: '250px', overflowY: 'auto', fontSize: '0.95rem', lineHeight: '1.6' }}>
                                 {previewSubmission.original_text}
                             </div>
                         </div>
                         <div>
-                            <p><strong>AI Improved Text (Editable):</strong></p>
+                            <p style={{ fontWeight: '700', fontSize: '0.875rem', marginBottom: '0.5rem', color: 'var(--primary)' }}>AI IMPROVED VERSION (EDITABLE)</p>
                             <textarea
-                                style={{ width: '100%', height: '200px', padding: '1rem', borderRadius: '0.5rem', border: '1px solid var(--border)' }}
+                                style={{ width: '100%', height: '250px', padding: '1.5rem', borderRadius: '0.75rem', border: '1px solid var(--primary)', fontSize: '0.95rem', lineHeight: '1.6' }}
                                 value={previewSubmission.ai_improved_text}
                                 onChange={(e) => setPreviewSubmission({ ...previewSubmission, ai_improved_text: e.target.value })}
                             />
                         </div>
                     </div>
-                    <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
-                        <button className="btn" style={{ background: '#e2e8f0' }} onClick={() => setPreviewSubmission(null)}>Cancel</button>
+                    <div style={{ marginTop: '2rem', display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
+                        <button className="btn" style={{ background: '#e2e8f0', color: 'var(--text-main)' }} onClick={() => setPreviewSubmission(null)}>Discard</button>
                         <button className="btn btn-primary" onClick={() => handleFinalize(previewSubmission.id, previewSubmission.ai_improved_text)}>
                             <CheckCircle size={18} style={{ marginRight: '0.5rem' }} />
-                            Generate Portfolio PDF
+                            Finalize Portfolio
                         </button>
                     </div>
                 </div>
             )}
 
-            <div className="card">
-                <h3>Submission Library</h3>
+            <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+                <h3 style={{ padding: '1.5rem 1.5rem 0 1.5rem', marginTop: 0 }}>Submission Library</h3>
                 <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1rem' }}>
                     <thead>
-                        <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border)' }}>
-                            <th style={{ padding: '1rem' }}>Student</th>
-                            <th style={{ padding: '1rem' }}>Date</th>
-                            <th style={{ padding: '1rem' }}>Action</th>
+                        <tr style={{ textAlign: 'left', background: '#f8fafc' }}>
+                            <th style={{ padding: '1.25rem' }}>Student Name</th>
+                            <th style={{ padding: '1.25rem' }}>Date Processed</th>
+                            <th style={{ padding: '1.25rem', textAlign: 'right' }}>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         {submissions.map(sub => (
-                            <tr key={sub.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                                <td style={{ padding: '1rem' }}>{sub.student_name}</td>
-                                <td style={{ padding: '1rem' }}>{new Date(sub.created_at).toLocaleDateString()}</td>
-                                <td style={{ padding: '1rem' }}>
+                            <tr key={sub.id} style={{ transition: 'background 0.2s' }}>
+                                <td style={{ padding: '1.25rem', fontWeight: '600' }}>{sub.student_name}</td>
+                                <td style={{ padding: '1.25rem', color: 'var(--text-muted)' }}>{new Date(sub.created_at).toLocaleDateString()}</td>
+                                <td style={{ padding: '1.25rem', textAlign: 'right' }}>
                                     {sub.portfolio_pdf_url ? (
-                                        <a href={`http://localhost:5000${sub.portfolio_pdf_url}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ fontSize: '0.875rem', textDecoration: 'none' }}>
+                                        <a href={`http://localhost:5000${sub.portfolio_pdf_url}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ fontSize: '0.75rem', padding: '0.5rem 1rem' }}>
                                             <FileText size={16} style={{ marginRight: '0.4rem' }} />
-                                            Download PDF
+                                            View Portfolio
                                         </a>
                                     ) : (
-                                        <span style={{ color: 'var(--text-muted)' }}>Processing...</span>
+                                        <span style={{ fontSize: '0.75rem', color: 'var(--secondary)', fontWeight: '700', textTransform: 'uppercase' }}>In Queue</span>
                                     )}
                                 </td>
                             </tr>
