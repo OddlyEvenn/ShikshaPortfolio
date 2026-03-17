@@ -103,6 +103,7 @@ const Register = () => {
                             required
                         >
                             <option value="volunteer">Volunteer</option>
+                            <option value="teacher">Teacher</option>
                             <option value="mentor">Mentor</option>
                             <option value="admin">Administrator</option>
                         </select>

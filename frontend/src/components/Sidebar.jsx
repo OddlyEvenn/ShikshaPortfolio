@@ -13,9 +13,9 @@ const Sidebar = ({ user, setUser }) => {
     };
 
     const navItems = [
-        { name: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={20} />, roles: ['volunteer', 'mentor', 'admin'] },
-        { name: 'Students', path: '/students', icon: <Users size={20} />, roles: ['volunteer', 'mentor', 'admin'] },
-        { name: 'Submissions', path: '/submissions', icon: <BookOpen size={20} />, roles: ['volunteer', 'mentor', 'admin'] },
+        { name: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={20} />, roles: ['volunteer', 'teacher', 'mentor', 'admin'] },
+        { name: 'Students', path: '/students', icon: <Users size={20} />, roles: ['volunteer', 'teacher', 'mentor', 'admin'] },
+        { name: 'Submissions', path: '/submissions', icon: <BookOpen size={20} />, roles: ['volunteer', 'teacher', 'mentor', 'admin'] },
         { name: 'Analytics', path: '/analytics', icon: <FileText size={20} />, roles: ['admin'] },
     ];
 
@@ -29,7 +29,7 @@ const Sidebar = ({ user, setUser }) => {
             </h2>
 
             <div style={{ marginBottom: '2.5rem', padding: '1rem', background: 'rgba(255,255,255,0.05)', borderRadius: '0.75rem' }}>
-                <p style={{ fontSize: '0.75rem', opacity: 0.6, marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Volunteer Portal</p>
+                <p style={{ fontSize: '0.75rem', opacity: 0.6, marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>User Portal</p>
                 <p style={{ fontWeight: '600', fontSize: '1rem' }}>{user.name}</p>
                 <p style={{ fontSize: '0.7rem', textTransform: 'uppercase', opacity: 0.8, color: 'var(--secondary)', fontWeight: '700' }}>{user.role}</p>
             </div>

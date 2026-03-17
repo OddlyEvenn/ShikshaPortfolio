@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { Upload, FileText, CheckCircle, RefreshCcw } from 'lucide-react';
 
-const Submissions = () => {
+const Submissions = ({ user }) => {
     const [submissions, setSubmissions] = useState([]);
     const [students, setStudents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -63,55 +63,61 @@ const Submissions = () => {
 
     if (loading) return <div>Loading...</div>;
 
+    const canEdit = user && ['volunteer', 'teacher', 'admin'].includes(user.role);
+    const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || '';
+    const baseUrl = rawBaseUrl.endsWith('/api') ? rawBaseUrl.slice(0, -4) : rawBaseUrl;
+
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
                 <h1 style={{ fontSize: '2rem', fontWeight: '800' }}>Submissions</h1>
             </div>
 
-            <div className="card" style={{ marginBottom: '2.5rem' }}>
-                <h3 style={{ marginTop: 0, marginBottom: '1.25rem' }}>New Submission</h3>
-                <form onSubmit={handleFileUpload} style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-end' }}>
-                    <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
-                        <label>Select Student</label>
-                        <select
-                            value={uploadData.student_id}
-                            onChange={(e) => setUploadData({ ...uploadData, student_id: e.target.value })}
-                            required
-                        >
-                            <option value="">Select a Student</option>
-                            {students.map(s => (
-                                <option key={s.id} value={s.id}>{s.name} ({s.class_name})</option>
-                            ))}
-                        </select>
-                    </div>
-                    <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
-                        <label>Writing Image</label>
-                        <input
-                            type="file"
-                            accept="image/*"
-                            style={{ padding: '0.5rem' }}
-                            onChange={(e) => setUploadData({ ...uploadData, file: e.target.files[0] })}
-                            required
-                        />
-                    </div>
-                    <button type="submit" className="btn btn-primary" disabled={uploading}>
-                        {uploading ? (
-                            <>
-                                <RefreshCcw size={18} className="spin" style={{ marginRight: '0.5rem' }} />
-                                AI Processing...
-                            </>
-                        ) : (
-                            <>
-                                <Upload size={18} style={{ marginRight: '0.5rem' }} />
-                                Upload & Process
-                            </>
-                        )}
-                    </button>
-                </form>
-            </div>
+            {canEdit && (
+                <div className="card" style={{ marginBottom: '2.5rem' }}>
+                    <h3 style={{ marginTop: 0, marginBottom: '1.25rem' }}>New Submission</h3>
+                    <form onSubmit={handleFileUpload} style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-end' }}>
+                        <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
+                            <label>Select Student</label>
+                            <select
+                                value={uploadData.student_id}
+                                onChange={(e) => setUploadData({ ...uploadData, student_id: e.target.value })}
+                                required
+                            >
+                                <option value="">Select a Student</option>
+                                {students.map(s => (
+                                    <option key={s.id} value={s.id}>{s.name} ({s.class_name})</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
+                            <label>Writing Image</label>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                style={{ padding: '0.5rem' }}
+                                onChange={(e) => setUploadData({ ...uploadData, file: e.target.files[0] })}
+                                required
+                            />
+                        </div>
+                        <button type="submit" className="btn btn-primary" disabled={uploading}>
+                            {uploading ? (
+                                <>
+                                    <RefreshCcw size={18} className="spin" style={{ marginRight: '0.5rem' }} />
+                                    AI Processing...
+                                </>
+                            ) : (
+                                <>
+                                    <Upload size={18} style={{ marginRight: '0.5rem' }} />
+                                    Upload & Process
+                                </>
+                            )}
+                        </button>
+                    </form>
+                </div>
+            )}
 
-            {previewSubmission && (
+            {canEdit && previewSubmission && (
                 <div className="card" style={{ marginBottom: '2.5rem', border: '2px solid var(--primary)', background: 'rgba(13, 148, 136, 0.02)' }}>
                     <h3 style={{ marginTop: 0, marginBottom: '1.5rem' }}>AI Preview & Refinement</h3>
                     <div className="submissions-preview" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
@@ -157,7 +163,7 @@ const Submissions = () => {
                                 <td style={{ padding: '1.25rem', color: 'var(--text-muted)' }}>{new Date(sub.created_at).toLocaleDateString()}</td>
                                 <td style={{ padding: '1.25rem', textAlign: 'right' }}>
                                     {sub.portfolio_pdf_url ? (
-                                        <a href={`http://localhost:5000${sub.portfolio_pdf_url}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ fontSize: '0.75rem', padding: '0.5rem 1rem' }}>
+                                        <a href={`${baseUrl}${sub.portfolio_pdf_url}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ fontSize: '0.75rem', padding: '0.5rem 1rem' }}>
                                             <FileText size={16} style={{ marginRight: '0.4rem' }} />
                                             View Portfolio
                                         </a>

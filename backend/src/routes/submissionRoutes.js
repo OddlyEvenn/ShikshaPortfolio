@@ -3,7 +3,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const { uploadSubmission, finalizePortfolio, getSubmissions } = require('../controllers/submissionController');
-const { authenticateToken } = require('../middleware/authMiddleware');
+const { authenticateToken, authorizeRoles } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
@@ -24,8 +24,8 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 // Routes
-router.post('/upload', authenticateToken, upload.single('writing_image'), uploadSubmission);
-router.post('/:submission_id/finalize', authenticateToken, finalizePortfolio);
+router.post('/upload', authenticateToken, authorizeRoles('volunteer', 'teacher', 'admin'), upload.single('writing_image'), uploadSubmission);
+router.post('/:submission_id/finalize', authenticateToken, authorizeRoles('volunteer', 'teacher', 'admin'), finalizePortfolio);
 router.get('/', authenticateToken, getSubmissions);
 
 module.exports = router;

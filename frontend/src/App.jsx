@@ -33,8 +33,8 @@ function App() {
 
                 {/* Protected Dashboard Routes */}
                 <Route path="/dashboard" element={<ProtectedRoute><DashboardOverview user={user} /></ProtectedRoute>} />
-                <Route path="/students" element={<ProtectedRoute><Students /></ProtectedRoute>} />
-                <Route path="/submissions" element={<ProtectedRoute><Submissions /></ProtectedRoute>} />
+                <Route path="/students" element={<ProtectedRoute><Students user={user} /></ProtectedRoute>} />
+                <Route path="/submissions" element={<ProtectedRoute><Submissions user={user} /></ProtectedRoute>} />
                 <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
             </Routes>
         </Router>

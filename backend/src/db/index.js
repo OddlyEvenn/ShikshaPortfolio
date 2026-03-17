@@ -1,22 +1,19 @@
-const { Pool } = require('pg');
+const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const path = require('path');
 
 // Load .env from backend folder
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 
-const pool = new Pool({
-  user: process.env.DB_USER || 'postgres',
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME || 'postgres',
-  password: process.env.DB_PASSWORD,
-  port: parseInt(process.env.DB_PORT || '5432'),
-  ssl: {
-    rejectUnauthorized: false
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGODB_URI);
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+  } catch (err) {
+    console.error(`Error: ${err.message}`);
+    process.exit(1);
   }
-});
-
-module.exports = {
-  query: (text, params) => pool.query(text, params),
-  pool,
 };
+
+module.exports = connectDB;
+
