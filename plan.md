@@ -11,7 +11,7 @@ TECH STACK:
 - Architecture: REST API based
 
 PROJECT GOAL:
-The system generates AI-based one-page student portfolios from handwritten student submissions. Volunteers upload student writing images, AI improves text, and the system generates a structured portfolio PDF. Mentors and admins can view and manage portfolios.
+The system generates AI-based one-page student portfolios from handwritten student submissions. Admin maintains the master student list (name, id). Volunteers, teachers, and admins select a student, upload handwritten writing images, AI improves text, and the system generates a structured portfolio PDF. Teachers, volunteers, and admins can view and manage portfolios.
 
 The system is currently only for ONE SCHOOL: "SVP School".
 
@@ -21,12 +21,8 @@ USER ROLES:
 
 1. VOLUNTEER
 - Login
-- Add student to class
-- Upload student details:
-  - name
-  - class
-  - student photo
-  - handwritten writing image
+- Select student from existing list
+- Upload student photo (if missing) and handwritten writing image
 - Send writing image to AI API
 - Receive structured improved text
 - Preview AI output
@@ -35,7 +31,16 @@ USER ROLES:
 - Save portfolio PDF
 - Download portfolio
 
-2. MENTOR
+2. TEACHER
+- Login
+- Select student from existing list
+- Upload handwritten writing image
+- Preview AI output
+- Edit AI output manually
+- Generate 1-page portfolio
+- View and download portfolio
+
+3. MENTOR
 - Login
 - View all student portfolios
 - Search students
@@ -45,8 +50,9 @@ USER ROLES:
 - Share portfolio link
 - Cannot edit
 
-3. ADMIN
+4. ADMIN
 - All mentor features
+- Manage students (master list with name and id)
 - Manage classes
 - View analytics dashboard
 - See statistics:
@@ -95,18 +101,18 @@ User:
 
 APPLICATION FLOW:
 
-1. Volunteer logs in
-2. Selects class
-3. Adds student
+1. Admin maintains the student list (name, id)
+2. Volunteer/teacher/admin logs in
+3. Selects student
 4. Uploads handwritten writing image
 5. Backend sends image to AI API
 6. AI returns structured improved content
 7. Show before/after preview
-8. Volunteer approves or edits
+8. Volunteer/teacher/admin approves or edits
 9. System generates one-page portfolio
 10. Portfolio saved as PDF
 11. Portfolio stored in centralized storage
-12. Mentor can view and download
+12. Teachers, volunteers, mentors, and admins can view and download
 13. Admin can see analytics
 
 ------------------------------------------------

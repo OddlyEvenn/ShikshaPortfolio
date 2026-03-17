@@ -1,6 +1,23 @@
-const db = require('../db');
+const Submission = require('../models/Submission');
+const Student = require('../models/Student');
 const { processStudentWriting } = require('../services/aiService');
 const { generatePortfolioPDF } = require('../services/pdfService');
+
+const formatSubmission = (submission) => {
+  const data = submission.toObject ? submission.toObject() : submission;
+  const student = data.studentId || {};
+
+  return {
+    id: data._id || data.id,
+    student_id: student._id || data.studentId,
+    student_name: student.name || data.student_name,
+    writing_image_url: data.writingImageUrl,
+    original_text: data.originalText,
+    ai_improved_text: data.aiImprovedText,
+    portfolio_pdf_url: data.portfolioPdfUrl,
+    created_at: data.createdAt
+  };
+};
 
 const uploadSubmission = async (req, res) => {
   const { student_id } = req.body;
@@ -15,12 +32,16 @@ const uploadSubmission = async (req, res) => {
     const aiResult = await processStudentWriting(writingImageUrl);
 
     // 2. Save submission to DB
-    const result = await db.query(
-      'INSERT INTO submissions (student_id, writing_image_url, original_text, ai_improved_text) VALUES ($1, $2, $3, $4) RETURNING *',
-      [student_id, writingImageUrl, aiResult.originalText, aiResult.improvedText]
-    );
+    const submission = new Submission({
+      studentId: student_id,
+      writingImageUrl,
+      originalText: aiResult.originalText,
+      aiImprovedText: aiResult.aiImprovedText
+    });
+    await submission.save();
 
-    res.status(201).json(result.rows[0]);
+    const populated = await submission.populate('studentId', 'name');
+    res.status(201).json(formatSubmission(populated));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -31,53 +52,43 @@ const finalizePortfolio = async (req, res) => {
   const { improved_text } = req.body;
 
   try {
+    const submission = await Submission.findById(submission_id).populate({
+      path: 'studentId',
+      populate: { path: 'classId', select: 'name' }
+    });
+    if (!submission) {
+      return res.status(404).json({ error: 'Submission not found' });
+    }
+
     // 1. Update text if volunteer edited it
     if (improved_text) {
-        await db.query('UPDATE submissions SET ai_improved_text = $1 WHERE id = $2', [improved_text, submission_id]);
+      submission.aiImprovedText = improved_text;
     }
 
-    // 2. Fetch student and submission details
-    const submissionResult = await db.query(`
-        SELECT sub.*, s.name as student_name, s.photo_url 
-        FROM submissions sub
-        JOIN students s ON sub.student_id = s.id
-        WHERE sub.id = $1
-    `, [submission_id]);
+    const student = submission.studentId;
 
-    if (submissionResult.rows.length === 0) {
-        return res.status(404).json({ error: 'Submission not found' });
-    }
-
-    const submission = submissionResult.rows[0];
-    const student = { id: submission.student_id, name: submission.student_name, photo_url: submission.photo_url };
-
-    // 3. Generate PDF
+    // 2. Generate PDF
     const pdfUrl = await generatePortfolioPDF(student, submission);
 
-    // 4. Update DB with PDF URL
-    const finalResult = await db.query(
-        'UPDATE submissions SET portfolio_pdf_url = $1 WHERE id = $2 RETURNING *',
-        [pdfUrl, submission_id]
-    );
+    // 3. Update DB with PDF URL
+    submission.portfolioPdfUrl = pdfUrl;
+    await submission.save();
 
-    res.json(finalResult.rows[0]);
+    res.json(formatSubmission(submission));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
 
 const getSubmissions = async (req, res) => {
-    try {
-        const result = await db.query(`
-            SELECT sub.*, s.name as student_name 
-            FROM submissions sub
-            JOIN students s ON sub.student_id = s.id
-            ORDER BY sub.created_at DESC
-        `);
-        res.json(result.rows);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
+  try {
+    const submissions = await Submission.find()
+      .populate('studentId', 'name')
+      .sort({ createdAt: -1 });
+    res.json(submissions.map(formatSubmission));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 };
 
 module.exports = { uploadSubmission, finalizePortfolio, getSubmissions };

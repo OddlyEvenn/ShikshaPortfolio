@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { UserPlus, Search } from 'lucide-react';
 
-const Students = () => {
+const Students = ({ user }) => {
     const [students, setStudents] = useState([]);
     const [classes, setClasses] = useState([]);
     const [showAddForm, setShowAddForm] = useState(false);
@@ -42,17 +42,21 @@ const Students = () => {
 
     if (loading) return <div>Loading...</div>;
 
+    const canManageStudents = user && user.role === 'admin';
+
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
                 <h1 style={{ fontSize: '2rem', fontWeight: '800' }}>Students</h1>
-                <button className="btn btn-primary" onClick={() => setShowAddForm(!showAddForm)}>
-                    <UserPlus size={18} style={{ marginRight: '0.5rem' }} />
-                    Add Student
-                </button>
+                {canManageStudents && (
+                    <button className="btn btn-primary" onClick={() => setShowAddForm(!showAddForm)}>
+                        <UserPlus size={18} style={{ marginRight: '0.5rem' }} />
+                        Add Student
+                    </button>
+                )}
             </div>
 
-            {showAddForm && (
+            {canManageStudents && showAddForm && (
                 <div className="card" style={{ marginBottom: '2.5rem', border: '1px solid var(--primary)', backgroundColor: 'rgba(13, 148, 136, 0.02)' }}>
                     <h3 style={{ marginTop: 0, marginBottom: '1.5rem' }}>Add New Student</h3>
                     <form onSubmit={handleAddStudent} style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-end' }}>

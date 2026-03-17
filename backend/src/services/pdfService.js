@@ -58,7 +58,7 @@ const generatePortfolioPDF = async (student, submission) => {
     page.drawText(student.name.toUpperCase(), { x: 70, y: height - 165, size: 16, font: boldFont, color: teal });
 
     page.drawText('CLASS', { x: 300, y: height - 145, size: 10, font: boldFont, color: slate });
-    page.drawText(student.class_name || 'N/A', { x: 300, y: height - 165, size: 14, font, color: amber });
+    page.drawText(student.classId && student.classId.name ? student.classId.name : 'N/A', { x: 300, y: height - 165, size: 14, font, color: amber });
 
     page.drawText('DATE', { x: 450, y: height - 145, size: 10, font: boldFont, color: slate });
     page.drawText(new Date().toLocaleDateString(), { x: 450, y: height - 165, size: 14, font, color: slate });
@@ -93,8 +93,8 @@ const generatePortfolioPDF = async (student, submission) => {
         currentY -= sectionHeight + 40;
     };
 
-    drawContentSection('Handwritten Transcription', submission.original_text || 'No transcription available.', slate);
-    drawContentSection('Polished AI Improvement', submission.ai_improved_text || 'No improvement available.', teal);
+    drawContentSection('Handwritten Transcription', submission.originalText || 'No transcription available.', slate);
+    drawContentSection('Polished AI Improvement', submission.aiImprovedText || 'No improvement available.', teal);
 
     // Footer
     page.drawRectangle({
@@ -115,7 +115,7 @@ const generatePortfolioPDF = async (student, submission) => {
 
     const pdfBytes = await pdfDoc.save();
     
-    const fileName = `portfolio_${student.id}_${Date.now()}.pdf`;
+    const fileName = `portfolio_${student._id}_${Date.now()}.pdf`;
     const filePath = path.join(__dirname, '../../uploads/portfolios', fileName);
     
     if (!fs.existsSync(path.join(__dirname, '../../uploads/portfolios'))) {
